@@ -1,0 +1,7 @@
+com.jdai.assistant.app-pngs-0 /workspaces/-JD-AI/JD-Android/app/build/generated/res/pngs/debug
+com.jdai.assistant.app-resValues-1 /workspaces/-JD-AI/JD-Android/app/build/generated/res/resValues/debug
+com.jdai.assistant.app-packageDebugResources-2 /workspaces/-JD-AI/JD-Android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.jdai.assistant.app-packageDebugResources-3 /workspaces/-JD-AI/JD-Android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.jdai.assistant.app-debug-4 /workspaces/-JD-AI/JD-Android/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.jdai.assistant.app-debug-5 /workspaces/-JD-AI/JD-Android/app/src/debug/res
+com.jdai.assistant.app-main-6 /workspaces/-JD-AI/JD-Android/app/src/main/res

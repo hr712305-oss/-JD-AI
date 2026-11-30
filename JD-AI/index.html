@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JD AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:white;
+  font-family:Arial,sans-serif;
+   display:flex;flex-direction:column;height:100vh;
+   }
+   header{
+    text-align:center;padding:18px;
+     color:#00ffff;font-size:25px;font-weight:bold;
+      text-shadow:0 0 15px #00ffff;
+       border-bottom:1px solid #333;
+       }
+       #status{font-size:12px;color:#00ff88;margin-top:5px}
+       #chat{
+        flex:1;overflow-y:auto;padding:15px;
+         display:flex;flex-direction:column;gap:12px;
+         }
+         .msg{
+          max-width:85%;padding:12px 15px;border-radius:15px;
+           line-height:1.5;overflow-wrap:anywhere;
+           }
+           .user{
+            align-self:flex-end;background:#152d42;
+             border:1px solid #00bfff;
+             }
+             .bot{
+              align-self:flex-start;background:#21152d;
+               border:1px solid #c000ff;
+               }
+               .controls{padding:12px;background:#111;border-top:1px solid #333}
+               select,input,button{
+                border-radius:10px;padding:12px;border:1px solid #555;
+                 background:#171717;color:white;font-size:15px;
+                 }
+                 select{width:100%;margin-bottom:10px}
+                 .inputrow{display:flex;gap:7px}
+                 input{flex:1;min-width:0}
+                 button{background:#111;color:#00ffff;border-color:#00ffff}
+                 button:active{background:#333}
+                 #send{background:#003344}
+                 </style>
+                 </head>
+                 <body>
+
+                 <header>⚡ JD AI ⚡
+                 <div id="status">PERSONAL ASSISTANT • ONLINE UI</div>
+                 </header>
+
+                 <div id="chat">
+                  <div class="msg bot">
+                   Namaskar Boss! 🙏<br>
+                    Mu JD AI. Apana Odia, Hindi ba English re katha huantu.
+                     </div>
+                     </div>
+
+                     <div class="controls">
+                     <select id="language">
+                      <option value="auto">Automatic Language</option>
+                       <option value="or-IN">Odia</option>
+                        <option value="hi-IN">Hindi</option>
+                         <option value="en-US">English</option>
+                         </select>
+
+                         <div class="inputrow">
+                          <input id="message" placeholder="Message JD AI..." />
+                           <button id="mic" onclick="listen()">🎤</button>
+                            <button id="send" onclick="sendMessage()">➤</button>
+                            </div>
+                            </div>
+
+                            <script>
+                            const chat=document.getElementById("chat");
+                            const input=document.getElementById("message");
+
+                            function addMessage(text,type){
+                             const div=document.createElement("div");
+                              div.className="msg "+type;
+                               div.textContent=text;
+                                chat.appendChild(div);
+                                 chat.scrollTop=chat.scrollHeight;
+                                 }
+
+                                 function reply(text){
+                                  const lower=text.toLowerCase();
+                                   if(/namaskar|hello|hi|hey/.test(lower))
+                                     return "Namaskar Boss! Mu JD AI. Apankara kemiti sahajya karibi?";
+                                      if(/kemiti|katha|achha|kana/.test(lower))
+                                        return "Boss, mu apananka katha bujhibaku chesta karuchi. Au tike detail re kuhantu.";
+                                         if(/who are you|who r u|your name/.test(lower))
+                                           return "I am JD AI, your personal assistant, Boss.";
+                                            if(/thank/.test(lower))
+                                              return "Welcome Boss! 😊";
+                                               return "Boss, apanka message receive hela: "+text+". Ebe mu basic demo mode re achhi. Real AI answer pain AI model connect karibaku padiba.";
+                                               }
+
+                                               function sendMessage(){
+                                                const text=input.value.trim();
+                                                 if(!text)return;
+                                                  addMessage(text,"user");
+                                                   input.value="";
+                                                    const answer=reply(text);
+                                                     setTimeout(()=>{
+                                                       addMessage(answer,"bot");
+                                                         speak(answer);
+                                                          },400);
+                                                          }
+
+                                                          input.addEventListener("keydown",e=>{
+                                                           if(e.key==="Enter")sendMessage();
+                                                           });
+
+                                                           function speak(text){
+                                                            if(!("speechSynthesis" in window))return;
+                                                             speechSynthesis.cancel();
+                                                              const utter=new SpeechSynthesisUtterance(text);
+                                                               const lang=document.getElementById("language").value;
+                                                                utter.lang=lang==="auto"?"en-IN":lang;
+                                                                 speechSynthesis.speak(utter);
+                                                                 }
+
+                                                                 function listen(){
+                                                                  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+                                                                   if(!SpeechRecognition){
+                                                                     addMessage("Boss, voice input pain Chrome browser re try karantu.","bot");
+                                                                       return;
+                                                                        }
+                                                                         const recognition=new SpeechRecognition();
+                                                                          const lang=document.getElementById("language").value;
+                                                                           recognition.lang=lang==="auto"?"or-IN":lang;
+                                                                            recognition.onresult=e=>{
+                                                                              input.value=e.results[0][0].transcript;
+                                                                                sendMessage();
+                                                                                 };
+                                                                                  recognition.onerror=()=>addMessage("Voice input re problem hela. Type kari kuhantu Boss.","bot");
+                                                                                   recognition.start();
+                                                                                   }
+                                                                                   </script>
+                                                                                   </body>
+                                                                                   </html>
+                                                                                   
+                                                    

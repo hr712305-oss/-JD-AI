@@ -1,0 +1,42 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.jdai.assistant"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <application
+11-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:3:5-19:19
+12        android:allowBackup="true"
+12-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:4:9-35
+13        android:debuggable="true"
+14        android:extractNativeLibs="false"
+15        android:label="JD AI"
+15-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:5:9-30
+16        android:supportsRtl="true"
+16-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:7:9-35
+17        android:theme="@android:style/Theme.Material.NoActionBar" >
+17-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:6:9-66
+18        <activity
+18-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:9:9-18:20
+19            android:name="com.jdai.assistant.MainActivity"
+19-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:10:13-41
+20            android:exported="true" >
+20-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:11:13-36
+21            <intent-filter>
+21-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:13:13-16:29
+22                <action android:name="android.intent.action.MAIN" />
+22-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:14:17-69
+22-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:14:25-66
+23
+24                <category android:name="android.intent.category.LAUNCHER" />
+24-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:15:17-77
+24-->/workspaces/-JD-AI/JD-Android/app/src/main/AndroidManifest.xml:15:27-74
+25            </intent-filter>
+26        </activity>
+27    </application>
+28
+29</manifest>
